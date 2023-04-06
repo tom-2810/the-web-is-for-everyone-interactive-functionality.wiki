@@ -51,3 +51,10 @@ app.get('/projects', function (request, response) {
   response.render('projects', { faviconAPI, sortOptions, currentSort: sort, websitesData: websitesData.websites, allProjectsData: urls, active: '/projects' })
 })
 ```
+
+# API > localStorage
+
+Hiervoor maakte ik gebruik van de localStorage om checks op te slaan. Dit wilde ik dynamisch maken en dus van en naar de API te sturen. Het is gelukt om diverse gegevens op te halen via verschillende endpoints. Zo haal ik alle projecten op en toon deze op een overzichtspagina, kan een gebruiker een nieuw project aanmaken en laad de website de voltooide succescriteria in op het bijbehorende toolboard, voorbeeld: 
+https://dull-cyan-seagull-hose.cyclic.app/toolboard?id=clf7zms5va5670bw8rb7gwll2
+
+De progressie/checks laad ik op het moment nog client-side in, aangezien ik met server-side alleen kan updaten met een refresh (vermoed ik :))

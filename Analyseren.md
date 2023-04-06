@@ -6,3 +6,12 @@ De opdrachtgever had een bestand opgeleverd waarin "versimpelde" eisen in staan 
 1. Kaartjes die de versimpelde vragen bevatten, die als voltooid of ontbrekend kunnen worden beoordeeld.
 
 2. Checklist die van [ principe -> richtlijn -> succescriteria ] gaat. Ieder succescriteria heeft een checkbox, zodat de progressie van het bovenliggende richtlijn en daarbij principe kan worden aangepast.
+
+# API
+
+Om gegevens op te halen uit de API ga ik GET Request's gebruiken. Met een baseUrl en een benodigde endpoint, zoals `/principes` in mijn geval, kan ik de principes, richtlijnen en succescriteria in JSON formaat vinden.
+Deze sprint ga ik ook user generated content op de API plaatsen. Dit werkt door middel van een POST Request. Hiermee ga ik het mogelijk maken om een nieuw project aan te maken die gekoppeld is aan een url. Ook zou ik zo afgevinkte checkboxes kunnen opslaan per project.
+
+# Progressive Enchancement
+
+Voor deze leertaak staat de werkwijze Progressive Enchancement centraal. Dit houd in dat de website voor zoveel mogelijk mensen toegankelijk is, door rekening te houden met de verschillende apparaten en andere factoren. Met Progressive Enchanement zorg ik er voor dat de website ook zonder JavaScript werkt, en met JavaScript beter/fijner werkt en mooier is.

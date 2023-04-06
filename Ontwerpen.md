@@ -6,7 +6,11 @@ Om user generated content te bieden heb ik een ontwerp gemaakt voor een formulie
 
 # Projecten pagina
 
-Ik wilde een overzichtspagina maken waarin alle aangemaakte projecten getoond worden. Verder is deze sorteer en is te filteren, om het gebruik te vereenvoudigen.
+Ik wilde een overzichtspagina maken waarin alle aangemaakte projecten getoond worden. Verder is deze sorteer en is te filteren, om het gebruik te vereenvoudigen. Deze heeft verschillende versies doorgaan.
+
+![image](https://user-images.githubusercontent.com/112861614/230269012-3bd546d0-6a03-4d0b-87a3-4fec04c10d2a.png)
+
+![image](https://user-images.githubusercontent.com/112861614/230269044-3e3c656b-8992-45d2-892b-6a894f9d4bb6.png)
 
 ![image](https://user-images.githubusercontent.com/112861614/230268852-d5a25ed7-9c89-41cf-8f39-c4f74fb0b731.png)
 

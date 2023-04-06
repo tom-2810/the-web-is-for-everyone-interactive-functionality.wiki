@@ -57,6 +57,23 @@ app.get('/projects', function (request, response) {
 Hiervoor maakte ik gebruik van de localStorage om checks op te slaan. Dit wilde ik dynamisch maken en dus van en naar de API te sturen. Het is gelukt om diverse gegevens op te halen via verschillende endpoints. Zo haal ik alle projecten op en toon deze op een overzichtspagina, kan een gebruiker een nieuw project aanmaken en laad de website de voltooide succescriteria in op het bijbehorende toolboard, voorbeeld: 
 https://dull-cyan-seagull-hose.cyclic.app/toolboard?id=clf7zms5va5670bw8rb7gwll2
 
+Om een project te openen met het Toolboard gebruik ik de API met het doorgegeven id van het desbetreffende project.
+
+```ejs
+<a href="<%= url.url %>">
+   <%= url.url %>
+</a>
+```
+```js
+let { id } = request.query
+
+  if (id) {
+    fetchJson(`${baseUrl}/url?id=${id}`).then((data) => {
+      if (data.url.checks.length != 0) {
+        response.render('toolboard', { checkedProjectSuccescriteria: data.url.checks[0].succescriteria, principesData: principesData, active: '/toolboard' })
+      }
+```
+
 De progressie/checks laad ik op het moment nog client-side in, aangezien ik met server-side alleen kan updaten met een refresh (vermoed ik :))
 
 # User generated content

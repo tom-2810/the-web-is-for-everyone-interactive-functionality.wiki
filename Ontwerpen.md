@@ -4,6 +4,13 @@ Om user generated content te bieden heb ik een ontwerp gemaakt voor een formulie
 
 ![image](https://user-images.githubusercontent.com/112861614/230268378-1760b310-ca7e-4e9e-a960-1414fb3b46dd.png)
 
+# Projecten pagina
+
+Ik wilde een overzichtspagina maken waarin alle aangemaakte projecten getoond worden. Verder is deze sorteer en is te filteren, om het gebruik te vereenvoudigen.
+
+![image](https://user-images.githubusercontent.com/112861614/230268852-d5a25ed7-9c89-41cf-8f39-c4f74fb0b731.png)
+
+
 # 🔃 Redesign
 
 De volgende toelichting is afkomstig van de vorige leertaak [server-side-rendering](https://github.com/tom-2810/server-side-rendering/wiki/%F0%9F%93%90-Ontwerpen/_edit), welke ook deze leertaak van toepassing is.

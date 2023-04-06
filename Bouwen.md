@@ -58,3 +58,84 @@ Hiervoor maakte ik gebruik van de localStorage om checks op te slaan. Dit wilde 
 https://dull-cyan-seagull-hose.cyclic.app/toolboard?id=clf7zms5va5670bw8rb7gwll2
 
 De progressie/checks laad ik op het moment nog client-side in, aangezien ik met server-side alleen kan updaten met een refresh (vermoed ik :))
+
+# User generated content
+
+Ik benoemde het hierboven al even. De gebruiker kan een project aanmaken. Hiervoor wilde ik een keuze maken tussen een `<dialog>` of een eigenhandig gemaakte `<div>`. Uiteindelijk heb ik besloten voor de dialog, aangezien deze een hoop accessibiltiy eigenschappen gratis en voor niets meegeleverd krijgt. Daarnaast kon ik mooi Progressive Enhancement toe passen. Een dialog werkt namelijk alleen in samenwerking met JavaScript en als dit niet werkt, zou het aanmaken van een project dus niet kunnen. Beetje onhandig, terwijl posten wel gewoon zou werken. Dus heb ik in mijn ejs een `<form>` aangemaakt die zonder JavaScript getoond zal worden.
+
+```ejs
+<form action="/projects" method="post">
+            <label>
+                Pagina URL: 
+                <input required type="url" name="url" id="url" value="<%= locals.values?.url ?? '' %>" >
+            </label>
+            <label> 
+                Partner: 
+                <select required name="websiteId" id="websiteId" value="<%= locals.values?.websiteId ?? '' %>">
+                    <% websitesData.forEach(website => { %>
+                        <option value="<%= website.id %>">
+                            <%= website.titel %>
+                        </option>
+                    <% }) %>
+                </select>
+            </label>
+    
+            <button type="submit">Opslaan</button>
+        </form>
+```
+
+Ook is er natuurlijk een Enchancement alternatief.
+
+```ejs
+<dialog id="new-project-dialog" hidden>
+
+        <form action="/projects" method="post">
+            <div class="dialog-heading">
+                <h2>Maak nieuw project aan</h2>
+        <button type="button" id="close"><img src="/images/svg/cancel.svg" alt=""></button>
+
+            </div>
+
+        <label>
+            Pagina URL: 
+            <input placeholder="https://gvb-online.nl/flex/" required type="url" name="url" id="url" value="<%= locals.values?.url ?? '' %>" >
+        </label>
+        <label> 
+            Partner: 
+            <select required name="websiteId" id="websiteId" value="<%= locals.values?.websiteId ?? '' %>">
+                <% websitesData.forEach(website => { %>
+                    <option value="<%= website.id %>">
+                        <%= website.titel %>
+                    </option>
+                <% }) %>
+            </select>
+        </label>
+
+        <button type="submit">Opslaan</button>
+    </form>
+    </dialog>
+```
+
+Om deze Enhancement door te voeren gebruik ik de volgende JavaScript. Hiermee verander wat styling, wat misschien netter kan door alleen de classList te veranderen.
+
+```js
+const body = document.body;
+
+const newProjectDialog = document.querySelector("#new-project-dialog");
+const showDialogButton = document.querySelector("#new-project-button");
+const closeDialog = newProjectDialog.querySelector("#close");
+
+const formHTML = document.querySelector(".filter-section form");
+
+formHTML.hidden = true;
+newProjectDialog.hidden = false;
+showDialogButton.hidden = false;
+
+showDialogButton.addEventListener("click", () => {
+    newProjectDialog.showModal();
+});
+
+closeDialog.addEventListener("click", () => {
+    newProjectDialog.close();
+})
+```

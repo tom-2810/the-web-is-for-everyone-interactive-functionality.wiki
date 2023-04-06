@@ -15,3 +15,39 @@ En met het volgende command run ik deze en dus niet het start script.
 ```cmd
 npm run dev
 ```
+
+#sorteren
+
+Om de projecten op de overzichtspagina te kunnen sorteren heb ik localeCompare proberen toe te passen. Ik had begrepen dat deze alleen niet werkte op Safari, maar aangezien ik dit server-side doe heeft dat geen invloed. Hierdoor zag ik ineens veel beter de voordelen van server-side JavaScript. Om de projecten ook omgekeerd (DESC) te tonen, kon ik een `.reverse()` functie gebruiken, maar deze draaide telkens opnieuw de JSON met de projecten om. Dus iedere keer wanneer deze functie werd aangeroepen met een form switchte de content van A-Z en Z-A. Dit is natuurlijk niet de bedoeling. [Krijn](https://github.com/krijnhoetmer) kwam met een oplossing om een `structuredClone` aan te maken. Deze zet namelijk de gegevens even apart, zodat de functie geen invloed meer heeft op het originele. Later heb ik dit probleem ook kunnen oplossen door 
+```JS
+let urls = [...allProjectsData.urls];
+```
+
+Ik wilde naast op de partner te filteren van het project, ook de meest recente bovenaan kunnen tonen. Dit heb ik geprobeerd met een JSON object binnen het value attribuut van deze `<option>` elementen. Telkens kon ik wel de waarden ophalen om server-side te loggen, maar deze toe te passen werkte niet. 
+Hiermee heeft [Luuk](https://github.com/luukbrauckmann) mij ook geholpen. Door in het [app.js](https://github.com/tom-2810/the-web-is-for-everyone-interactive-functionality/blob/main/app.js) bestand alvast JSON objecten aan te maken binnen een Array, kon ik de actieve sort gebruiken om te sorteren.
+Nu heb ik wat ik wilde, namelijk één compare functie die aan de hand van vooraf bepaalde waarden kan sorteren.
+
+```JS
+// Route voor projects
+/**
+ * @author Luuk Brauckmann
+ */
+app.get('/projects', function (request, response) {
+  const sortOptions = [
+    { label: 'Recent', field: 'createdAt', direction: 'DESC' },
+    { label: 'Partner A-Z', field: 'titel', direction: 'ASC' },
+    { label: 'Partner Z-A', field: 'titel', direction: 'DESC' }
+  ]
+
+  let { sort } = request.query
+  if (sort) sort = JSON.parse(sort)
+  else sort = sortOptions[0]
+
+  let urls = [...allProjectsData.urls];
+  urls = urls.map((url) => ({ ...url, titel: url.website.titel }))
+  urls = urls.sort((a, b) => a[sort.field].localeCompare(b[sort.field]))
+  if (sort.direction === 'DESC') urls.reverse()
+
+  response.render('projects', { faviconAPI, sortOptions, currentSort: sort, websitesData: websitesData.websites, allProjectsData: urls, active: '/projects' })
+})
+```

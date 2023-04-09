@@ -37,3 +37,10 @@ Ontwerp waar ik het meest tevreden over ben. Overzichtelijk, kleurrijk wat aanmo
 
 ![image](https://user-images.githubusercontent.com/112861614/225772466-2a5e86ce-45ba-499b-9979-c96539811928.png)
 
+# Sitemap
+
+![20230403_124032](https://user-images.githubusercontent.com/112861614/230772063-35c58d5f-d7b0-44a4-b41c-f0f86dac94f5.jpg)
+
+# Control flow
+
+![20230406_054742](https://user-images.githubusercontent.com/112861614/230772069-07c059ba-a28c-4692-b101-10061c6f1d05.jpg)
